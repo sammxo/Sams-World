@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe3;--card:#fffaf1;--ink:#3b2a20;--mute:#8a7667;--line:#eadfce;--sage:#7d9a7e;--sage-d:#4f6a50;--sage-l:#e0eadc;--shadow:0 1px 2px rgba(59,42,32,.06),0 8px 20px rgba(59,42,32,.07);--w:#7d9a7e;--h:#a77f9b;--c:#d1a24a;--p:#6f8fab;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1713;--card:#2a211b;--ink:#f1e6d6;--mute:#b3a08e;--line:#3d3027;--sage:#8fb190;--sage-d:#b2cfb3;--sage-l:#33423a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.25);--on:#1e1713}}
+:root[data-theme="dark"]{--bg:#1e1713;--card:#2a211b;--ink:#f1e6d6;--mute:#b3a08e;--line:#3d3027;--sage:#8fb190;--sage-d:#b2cfb3;--sage-l:#33423a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.25);--on:#1e1713}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#root{max-width:880px;margin:0 auto;padding:18px 14px 48px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;font-weight:650;letter-spacing:-.01em}
+h1{font-size:27px;line-height:1.15}h2{font-size:19px}
+.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gear{border:0;background:var(--card);color:var(--mute);width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:var(--shadow);flex:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0;width:100%}
+textarea{resize:vertical;line-height:1.5}
+.focus{margin-top:14px}.focus input{font-family:Fraunces,Georgia,serif;font-size:17px;background:var(--card);margin-top:4px}
+.bar{height:12px;border-radius:99px;background:var(--sage-l);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .35s}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}
+.btn{border:0;background:var(--sage);color:var(--on);border-radius:12px;padding:9px 14px;font-weight:600;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--sage-d);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:#a4503f;border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+.tab{border:0;background:var(--bg);color:var(--mute);border-radius:14px;padding:8px 0;flex:1;min-width:44px;font-weight:600}
+.tab.on{background:var(--sage);color:var(--on)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:600;background:color-mix(in srgb,var(--k) 24%,transparent);color:var(--ink)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+.k-w{--k:var(--w)}.k-e{--k:#d0894f}.k-m{--k:#9a86c7}.k-r{--k:#e0283a}.btn:disabled{opacity:.4;cursor:not-allowed}.pill:disabled{cursor:default}.k-h{--k:var(--h)}.k-c{--k:var(--c)}.k-p{--k:var(--p)}.k-a{--k:var(--mute)}
+.pill.off{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.item{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:8px}
+.item .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.time{font-weight:600;color:var(--sage-d);min-width:68px;font-size:13.5px}
+.ic{border:0;background:transparent;color:var(--mute);font-size:17px;padding:2px 6px;border-radius:8px}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--sage);background:transparent;color:var(--on);flex:none;display:grid;place-items:center;font-size:14px;padding:0}
+.chk.on{background:var(--sage)}
+.done .t{text-decoration:line-through;color:var(--mute)}
+.star.on{color:#c4872b}
+.empty{color:var(--mute);text-align:center;padding:14px 0 6px;font-size:14px}
+.two{display:grid;gap:14px}.two .card{margin:0}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr;margin-bottom:14px}}
+.days .item{width:100%;border:2px solid transparent;text-align:left}
+.days .item.on{border-color:var(--sage);background:var(--sage-l)}
+.days b{min-width:42px}
+.chip{display:inline-flex;align-items:center;background:var(--sage-l);border-radius:99px;overflow:hidden}
+.chip button{border:0;background:transparent;padding:6px 8px 6px 12px;font-weight:600}
+.chip button+button{padding:6px 10px 6px 2px;color:var(--mute)}
+.scrim{position:fixed;inset:0;background:rgba(30,20,12,.5);display:grid;place-items:center;padding:16px;z-index:5}
+.modal{background:var(--card);border-radius:24px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+.modal textarea{height:220px;font:12px/1.4 ui-monospace,Menlo,monospace}
+.msg{font-size:13px;color:var(--sage-d);min-height:18px;margin:8px 0 0}
+html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{color-scheme:dark;--bg:#110e0c;--card:#1c1715;--ink:#eadfca;--mute:#a69883;--line:#32281f;--sage:#8a2b3d;--sage-d:#dcc08f;--sage-l:#2c1a1e;--on:#f4ead6;--w:#6f9a6b;--h:#b8566a;--c:#d9c3a0;--p:#8fa39a;--shadow:0 10px 24px rgba(0,0,0,.45);--zb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' viewBox='0 0 100 60'%3E%3Crect width='100' height='60' fill='%23e3d3b4'/%3E%3Cg fill='%23120e0c'%3E%3Cpath d='M8 0Q20 18 18 34Q16 48 24 60L14 60Q8 46 10 32Q10 16 2 4Z'/%3E%3Cpath d='M40 0Q50 14 56 30Q60 44 72 60L60 60Q48 48 44 32Q40 16 30 2Z'/%3E%3Cpath d='M70 0Q82 12 90 28Q95 40 98 52L90 54Q84 42 78 30Q70 16 62 4Z'/%3E%3C/g%3E%3C/svg%3E");--zd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23110e0c'/%3E%3Cg fill='%231a1410' transform='scale(1 1.67)'%3E%3Cpath d='M8 0Q20 18 18 34Q16 48 24 60L14 60Q8 46 10 32Q10 16 2 4Z'/%3E%3Cpath d='M40 0Q50 14 56 30Q60 44 72 60L60 60Q48 48 44 32Q40 16 30 2Z'/%3E%3Cpath d='M70 0Q82 12 90 28Q95 40 98 52L90 54Q84 42 78 30Q70 16 62 4Z'/%3E%3C/g%3E%3C/svg%3E")}
+body{background-color:var(--bg);background-image:var(--zd);background-size:var(--zs,100px 100px)}
+.card{border:1px solid var(--line)}
+.card::before{content:"";display:block;height:12px;margin:-18px -18px 14px;border-radius:24px 24px 0 0;background:var(--zb) 0 0/var(--zbs,50px 12px) repeat-x}
+header.card::before{height:64px;background-size:var(--zhs,100px 64px)}
+.bar i{background:linear-gradient(90deg,var(--sage),var(--w))}
+.chk.on{background:var(--w)}.star.on{color:var(--c)}.btn.danger{color:#e08a7c}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dw{text-align:center;color:var(--mute);font-size:12px}
+.cell{border:0;border-radius:12px;background:var(--bg);min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:600;padding:0}
+.cell.today{box-shadow:inset 0 0 0 2px var(--c)}.cell.sel{background:var(--sage);color:var(--on)}
+.dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--k)}
+</style></head>
+<body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect,useRef}=React;const html=htm.bind(React.createElement);
+const KEY='daily-command-center-v1';
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const FULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const CATS={w:'Workouts & Walks',h:'Hobbies & Reading',c:'Content & Creative',p:'Personal & Errands',e:'Event',m:'Camila',r:'Period'};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ev=(time,title,cat)=>({id:uid(),time,title,cat});
+const td=(text,pri,done,day)=>({id:uid(),text,pri:!!pri,done:!!done,day:day==null?Math.min(todayIdx,4):day});
+const blankEvents=()=>Object.fromEntries(DAYS.map(d=>[d,[]]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const seedCal=()=>{const n=new Date(),m={};const a=(o,t,ti,c)=>{const k=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+o));(m[k]=m[k]||[]).push(ev(t,ti,c))};a(0,'18:00','Dinner with friends','p');a(1,'09:00','Dentist appointment','p');a(2,'19:00','Book club','h');a(4,'10:00','Group hike','w');a(5,'20:00','Movie night out','c');a(8,'14:00','Craft fair','h');a(11,'08:00','5K fun run','w');a(-2,'12:00','Lunch with Mom','p');return m};
+const empty=()=>({focus:'',cal:{},uni:{read:{},scores:{}},events:blankEvents(),daily:[],nightly:[],dinners:{},goTo:[],notes:''});
+const seed=()=>({
+focus:'Finish my chapter and get outside for a long walk',
+cal:seedCal(),uni:{read:{p10:true,p11:true,p12:true},scores:{p1q:67}},
+events:{
+Mon:[ev('08:00','Morning walk','w'),ev('14:00','Reading / hobby time','h'),ev('19:00','Content / streaming','c')],
+Tue:[ev('07:30','Yoga and stretching','w'),ev('12:30','Grocery run','p'),ev('20:00','Sketching','h')],
+Wed:[ev('08:00','Park loop walk','w'),ev('15:00','Edit photos','c'),ev('18:30','Call Mom','p')],
+Thu:[ev('07:00','Strength workout','w'),ev('13:00','Library and errands','p'),ev('19:30','Book club reading','h')],
+Fri:[ev('08:30','Morning walk','w'),ev('16:00','Plan weekend projects','c'),ev('20:00','Movie night','c')],
+Sat:[ev('09:00','Farmers market','p'),ev('11:00','Long hike','w'),ev('15:00','Bake sourdough','h')],
+Sun:[ev('10:00','Slow morning reading','h'),ev('14:00','Meal prep','p'),ev('18:00','Weekly reset','p')]},
+daily:[td('Reply to important emails',true),td('Water the plants'),td('30 minute walk',false,true),td('Pay electric bill',true),td('Tidy the desk'),td('Meal prep lunches',false,false,0),td('Team check-in',true,false,1),td('Laundry',false,false,2),td('Book appointments',false,false,3),td('Plan the weekend',false,false,4)],
+nightly:[td('Do the dishes',false,true),td('Lay out tomorrow’s clothes'),td('Pack bag for tomorrow'),td('Skincare and tea'),td('Read 20 pages in bed')],
+dinners:{Mon:'Sheet-pan salmon and veggies',Tue:'Taco night',Wed:'Veggie stir-fry',Thu:'Leftover buffet',Fri:'Homemade pizza',Sun:'Roast chicken and potatoes'},
+goTo:['Spaghetti and meatballs','Chicken tikka masala','Veggie chili','Breakfast for dinner'],
+notes:'Groceries: oat milk, lemons, basil, eggs\nHobby idea: try watercolor landscapes\nLook up a new trail for Saturday'});
+const load=()=>{try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&typeof o==='object'&&o.events)return norm(o)}}catch(e){}return seed()};
+const norm=o=>{const b=empty(),s={...b,...o};s.events={...b.events,...(o.events||{})};['daily','nightly','goTo'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});if(!s.dinners||typeof s.dinners!=='object')s.dinners={};if(!s.cal||typeof s.cal!=='object')s.cal=seedCal();if(!s.uni||typeof s.uni!=='object')s.uni={read:{},scores:{}};s.daily=s.daily.map(i=>i.day==null?{...i,day:Math.min(todayIdx,4)}:i);return s};
+const fmt=t=>{const[h,m]=t.split(':').map(Number);return(h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'AM':'PM')};
+const todayIdx=(new Date().getDay()+6)%7;
+
+function Pill({k,label,on=true,onClick}){
+ const c='pill k-'+k+(on?'':' off');
+ return onClick?html`<button className=${c} onClick=${onClick}>${label}</button>`:html`<span className=${c}>${label}</span>`}
+
+function MonthGrid({events,sel,setSel}){
+ const [m,setM]=useState(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),1)});
+ const first=(m.getDay()+6)%7,days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),t=iso(new Date());
+ const cells=[];for(let i=0;i<first;i++)cells.push(null);for(let i=1;i<=days;i++)cells.push(new Date(m.getFullYear(),m.getMonth(),i));
+ const go=n=>setM(new Date(m.getFullYear(),m.getMonth()+n,1));
+ return html`<div style=${{marginTop:10}}>
+  <div className="row" style=${{justifyContent:'space-between'}}>
+   <button className="btn ghost" aria-label="Previous month" onClick=${()=>go(-1)}>‹</button>
+   <b style=${{fontFamily:'Fraunces,Georgia,serif',fontSize:18}}>${m.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b>
+   <div className="row"><button className="btn ghost" onClick=${()=>{const n=new Date();setM(new Date(n.getFullYear(),n.getMonth(),1));setSel(iso(n))}}>Today</button><button className="btn ghost" aria-label="Next month" onClick=${()=>go(1)}>›</button></div></div>
+  <div className="mg" style=${{marginTop:10}}>${DAYS.map(x=>html`<div key=${x} className="dw">${x.slice(0,2)}</div>`)}
+  ${cells.map((d,i)=>{if(!d)return html`<div key=${'b'+i}></div>`;const k=iso(d),es=events[k]||[];
+   return html`<button key=${k} className=${'cell'+(k===t?' today':'')+(k===sel?' sel':'')} onClick=${()=>setSel(k)} aria-label=${d.toDateString()}>${d.getDate()}<span className="dots">${[...new Set(es.map(e=>e.cat))].slice(0,4).map(c=>html`<i key=${c} className=${'k-'+c}></i>`)}</span></button>`})}</div></div>`}
+
+function Schedule({events,onChange,month}){
+ const [sel,setSel]=useState(()=>iso(new Date()));
+ const [day,setDay]=useState(todayIdx),[f,setF]=useState('all'),[eid,setEid]=useState(null);
+ const blank={time:'09:00',title:'',cat:'w'};const [form,setForm]=useState(blank);
+ const d=month?sel:DAYS[day],cur=events[d]||[];
+ const list=cur.filter(e=>f==='all'||e.cat===f).sort((a,b)=>a.time.localeCompare(b.time));
+ const reset=()=>{setEid(null);setForm(b=>({...blank,cat:b.cat}))};
+ const save=()=>{const title=form.title.trim();if(!title||!form.time)return;
+  onChange({...events,[d]:eid?cur.map(e=>e.id===eid?{...e,...form,title}:e):[...cur,{id:uid(),...form,title}]});reset()};
+ const del=id=>{onChange({...events,[d]:cur.filter(e=>e.id!==id)});if(eid===id)reset()};
+ return html`<section className="card">
+  <h2>${month?'Monthly calendar':'Weekly hobby planner'}</h2><div className="sub">${month?new Date(sel+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}):FULL[day]+(day===todayIdx?' (today)':'')}</div>
+  ${month?html`<${MonthGrid} events=${events} sel=${sel} setSel=${i=>{setSel(i);reset()}}/>`:null}<div className="tabs" style=${month?{display:'none'}:null}>${DAYS.map((x,i)=>html`<button key=${x} className=${'tab'+(i===day?' on':'')} onClick=${()=>{setDay(i);reset()}}>${x}</button>`)}</div>
+  <div className="row wrap" style=${{margin:'6px 0 10px'}}>
+   <${Pill} k="a" label="All" on=${f==='all'} onClick=${()=>setF('all')}/>
+   ${Object.entries(CATS).map(([k,l])=>html`<${Pill} key=${k} k=${k} label=${l} on=${f===k} onClick=${()=>setF(f===k?'all':k)}/>`)}
+  </div>
+  ${list.length===0&&html`<div className="empty">${cur.length?'Nothing in this category today.':'No plans yet. Add a time block below.'}</div>`}
+  ${list.map(e=>html`<div key=${e.id} className="item" style=${eid===e.id?{outline:'2px solid var(--sage)'}:null}>
+   <span className="time">${fmt(e.time)}</span><span className="t">${e.title}</span>
+   <${Pill} k=${e.cat} label=${CATS[e.cat]}/>
+   <button className="ic" aria-label="Edit" onClick=${()=>{setEid(e.id);setForm({time:e.time,title:e.title,cat:e.cat})}}>✎</button>
+   <button className="ic" aria-label="Delete" onClick=${()=>del(e.id)}>✕</button></div>`)}
+  <div className="row wrap" style=${{marginTop:12}}>
+   <input type="time" value=${form.time} onChange=${e=>setForm({...form,time:e.target.value})} style=${{width:120}} aria-label="Time"/>
+   <input value=${form.title} placeholder="What’s happening?" onChange=${e=>setForm({...form,title:e.target.value})} onKeyDown=${e=>e.key==='Enter'&&save()} style=${{flex:1,minWidth:150}}/>
+  </div>
+  <div className="row" style=${{marginTop:8}}>
+   <select value=${form.cat} onChange=${e=>setForm({...form,cat:e.target.value})} aria-label="Category">${Object.entries(CATS).map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`)}</select>
+   <button className="btn" onClick=${save}>${eid?'Save':'Add'}</button>
+   ${eid&&html`<button className="btn ghost" onClick=${reset}>Cancel</button>`}
+  </div></section>`}
+
+function Todo({title,sub,items,onChange,pri,reset,days}){
+ const [dy,setDy]=useState(Math.min(todayIdx,4));
+ const [v,setV]=useState('');
+ const add=()=>{if(!v.trim())return;onChange([...items,td(v.trim(),false,false,dy)]);setV('')};
+ const set=(id,p)=>onChange(items.map(i=>i.id===id?{...i,...p}:i));
+ const vis=days?items.filter(i=>i.day===dy):items;const ordered=pri?[...vis.filter(i=>i.pri&&!i.done),...vis.filter(i=>!i.pri&&!i.done),...vis.filter(i=>i.done)]:vis;
+ const n=vis.filter(i=>i.done).length;
+ return html`<section className="card">
+  <div className="top"><div><h2>${title}</h2><div className="sub">${sub} · ${n}/${vis.length} done</div></div>
+   ${reset&&html`<button className="btn ghost" onClick=${reset}>Reset nightly list</button>`}</div>
+  ${days&&html`<div className="tabs">${DAYS.slice(0,5).map((x,i)=>html`<button key=${x} className=${'tab'+(i===dy?' on':'')} onClick=${()=>setDy(i)}>${x}</button>`)}</div>`}
+  ${vis.length===0&&html`<div className="empty">All clear. Add your first task.</div>`}
+  ${ordered.map(i=>html`<div key=${i.id} className=${'item'+(i.done?' done':'')}>
+   <button className=${'chk'+(i.done?' on':'')} aria-label=${i.done?'Mark not done':'Mark done'} onClick=${()=>set(i.id,{done:!i.done})}>${i.done?'✓':''}</button>
+   <span className="t">${i.text}</span>
+   ${pri&&html`<button className=${'ic star'+(i.pri?' on':'')} aria-label="Toggle high priority" onClick=${()=>set(i.id,{pri:!i.pri})}>${i.pri?'★':'☆'}</button>`}
+   <button className="ic" aria-label="Delete" onClick=${()=>onChange(items.filter(x=>x.id!==i.id))}>✕</button></div>`)}
+  <div className="row" style=${{marginTop:12}}>
+   <input value=${v} placeholder="Add a task" onChange=${e=>setV(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&add()}/>
+   <button className="btn" onClick=${add}>Add</button></div></section>`}
+
+function Dinner({dinners,goTo,setDinners,setGoTo}){
+ const [d,setD]=useState(todayIdx),[v,setV]=useState('');const key=DAYS[d];
+ const put=t=>setDinners({...dinners,[key]:t});
+ const add=()=>{const t=v.trim();if(!t||goTo.includes(t))return;setGoTo([...goTo,t]);setV('')};
+ return html`<section className="card">
+  <div className="top"><div><h2>Dinner menu</h2><div className="sub">Tap a day, then type or pick a meal</div></div>
+   <button className="btn danger" onClick=${()=>window.confirm('Clear all 7 dinners?')&&setDinners({})}>Clear week</button></div>
+  <div className="days" style=${{marginTop:6}}>${DAYS.map((x,i)=>html`<button key=${x} className=${'item'+(i===d?' on':'')} onClick=${()=>setD(i)}>
+   <b>${x}</b><span className="t" style=${{color:dinners[x]?'inherit':'var(--mute)'}}>${dinners[x]||'Not planned'}</span></button>`)}</div>
+  <div style=${{marginTop:12}} className="sub">${FULL[d]}’s dinner</div>
+  <div className="row" style=${{marginTop:4}}>
+   <input value=${dinners[key]||''} placeholder="Type a meal" onChange=${e=>put(e.target.value)}/>
+   ${dinners[key]&&html`<button className="btn ghost" onClick=${()=>put('')}>Clear</button>`}</div>
+  <div className="sub" style=${{margin:'14px 0 6px'}}>Go-to meals</div>
+  <div className="row wrap">
+   ${goTo.length===0&&html`<span className="sub">Save your staple dinners below.</span>`}
+   ${goTo.map(m=>html`<span key=${m} className="chip"><button onClick=${()=>put(m)}>${m}</button><button aria-label=${'Remove '+m} onClick=${()=>setGoTo(goTo.filter(x=>x!==m))}>✕</button></span>`)}</div>
+  <div className="row" style=${{marginTop:12}}>
+   <input value=${v} placeholder="Add to go-to meals" onChange=${e=>setV(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&add()}/>
+   <button className="btn" onClick=${add}>Save</button></div></section>`}
+
+const CO=[
+{id:'p1',code:'PRH 101',title:'Borikén: Taíno Roots & Contact',era:'Before 1493–1511',
+rd:[['Life in Borikén','The Taíno lived in villages called yucayeques led by caciques, farmed yuca, maize and sweet potatoes, and honored spiritual objects called cemíes. They called their island Borikén.'],['Columbus and Caparra','Columbus reached the island in 1493 on his second voyage. In 1508 Juan Ponce de León founded Caparra, the first Spanish settlement, and became its governor.'],['Encomienda and revolt','Spain forced Taíno labor through the encomienda system. Disease and overwork devastated the population, and a 1511 revolt led by Agüeybaná II was crushed.']],
+qz:[['What did the Taíno call their island?',['Borikén','Hispaniola','Caparra','Guánica'],0],['Who founded Caparra in 1508?',['Hernán Cortés','Juan Ponce de León','Francis Drake','Pedro Albizu Campos'],1],['What was a yucayeque?',['A village','A canoe','A fortress','A tax'],0]],
+ex:[['Which system forced Taíno labor for Spanish settlers?',['Encomienda','Commonwealth','Foraker Act','Autonomic Charter'],0],['Who led the 1511 Taíno revolt?',['Agüeybaná II','Ponce de León','Columbus','Muñoz Marín'],0],['In what year did Columbus reach the island?',['1403','1493','1521','1539'],1],['Which crop did the Taíno farm?',['Yuca','Wheat','Tea','Oats'],0]]},
+{id:'p2',code:'PRH 201',title:'Fortress Colony: Spanish Rule',era:'1508–1898',
+rd:[['Fortress of the Caribbean','San Juan’s harbor made the island a key military outpost. Work on El Morro began in 1539, Francis Drake’s attack failed in 1595, and a Dutch siege in 1625 burned the city but not the fort.'],['Sugar, coffee and slavery','Coastal plantations ran on the labor of enslaved Africans, while coffee grew in the highlands. Slavery in Puerto Rico ended in 1873.'],['Reform and rebellion','The Grito de Lares, on September 23, 1868, was a short-lived uprising for independence. In 1897 Spain granted an Autonomic Charter, just before the 1898 war.']],
+qz:[['Work on El Morro began in which year?',['1539','1625','1873','1898'],0],['When did slavery end in Puerto Rico?',['1595','1868','1873','1917'],2],['What was the Grito de Lares?',['An 1868 independence uprising','A Dutch invasion','A trade treaty','A hurricane'],0]],
+ex:[['Whose 1595 attack on San Juan failed?',['Francis Drake','Columbus','Cortés','Muñoz Marín'],0],['Which charter gave Puerto Rico self-rule in 1897?',['Autonomic Charter','Foraker Act','Jones Act','PROMESA'],0],['Which crop dominated coastal plantations?',['Sugar','Wheat','Oats','Cotton'],0],['The Grito de Lares sought…',['Independence from Spain','Statehood','U.S. citizenship','A new tax'],0]]},
+{id:'p3',code:'PRH 301',title:'Under the Stars and Stripes',era:'1898–1952',
+rd:[['Invasion and cession','U.S. troops landed at Guánica on July 25, 1898, during the Spanish–American War. The Treaty of Paris then transferred Puerto Rico from Spain to the United States.'],['Citizens, not equals','The Foraker Act of 1900 created a civil government with an appointed governor. The Insular Cases treated the island as unincorporated, and the Jones–Shafroth Act of 1917 granted U.S. citizenship.'],['Toward self-government','In 1937 police fired on Nationalist Party marchers in the Ponce Massacre. Luis Muñoz Marín became the first elected governor in 1948, and the Commonwealth constitution took effect on July 25, 1952.']],
+qz:[['Where did U.S. forces land in 1898?',['Guánica','Fajardo','Arecibo','Vieques'],0],['Which 1917 law granted U.S. citizenship?',['Jones–Shafroth Act','Foraker Act','PROMESA','Treaty of Paris'],0],['Who became the first elected governor in 1948?',['Luis Muñoz Marín','Pedro Albizu Campos','Ponce de León','Agüeybaná'],0]],
+ex:[['Which 1900 law set up civil government?',['Foraker Act','Jones Act','PROMESA','Public Law 600'],0],['The Ponce Massacre took place in which year?',['1898','1917','1937','1952'],2],['The Insular Cases described Puerto Rico as…',['Unincorporated','A state','Independent','A Spanish province'],0],['When did the Commonwealth constitution take effect?',['July 25, 1952','December 10, 1898','September 20, 2017','September 23, 1868'],0]]},
+{id:'p4',code:'PRH 401',title:'Modern Puerto Rico',era:'1952–today',
+rd:[['Bootstrap and migration','Operation Bootstrap used tax incentives to shift the economy from agriculture toward manufacturing. As jobs moved, hundreds of thousands of Puerto Ricans migrated to the mainland, especially New York.'],['The status question','Puerto Ricans debate statehood, Commonwealth, free association and independence. Plebiscites were held in 1967, 1993, 1998, 2012, 2017 and 2020; the 2020 vote favored statehood, but Congress has not acted.'],['Debt, storms and protests','A severe debt crisis led Congress to pass PROMESA in 2016, creating an oversight board. Hurricane María struck in September 2017, and mass protests in 2019 led Governor Ricardo Rosselló to resign.']],
+qz:[['Operation Bootstrap mainly promoted…',['Industrialization','Plantation slavery','Fort building','Independence'],0],['Which 2016 law created the oversight board?',['PROMESA','Foraker Act','Jones Act','Treaty of Paris'],0],['Hurricane María hit in which year?',['2003','2012','2017','2020'],2]],
+ex:[['Which governor resigned in 2019 after protests?',['Ricardo Rosselló','Luis Muñoz Marín','Sila Calderón','Felisa Rincón'],0],['Which outcome did a majority choose in the 2020 plebiscite?',['Yes to statehood','Independence','Spanish rule','Dutch rule'],0],['Since 1917, Puerto Ricans have held…',['U.S. citizenship','Spanish citizenship','No citizenship','Dutch citizenship'],0],['Where did many migrants settle?',['New York City area','Alaska','Hawaii','Greenland'],0]]}];
+const grade=p=>p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F';
+function Quiz({qs,onDone}){
+ const [a,setA]=useState({}),[sub,setSub]=useState(false);
+ const ok=qs.filter((q,i)=>a[i]===q[2]).length,pct=Math.round(ok/qs.length*100);
+ return html`<div>${qs.map((q,i)=>html`<div key=${i} style=${{marginTop:12}}><b>${i+1}. ${q[0]}</b>
+  <div className="row wrap" style=${{marginTop:6}}>${q[1].map((o,j)=>{const sel=a[i]===j,right=sub&&j===q[2];return html`<button key=${j} disabled=${sub} className=${'pill k-'+(right?'w':sub&&sel?'h':'a')+(sel||right?'':' off')} onClick=${()=>setA({...a,[i]:j})}>${o}</button>`})}</div></div>`)}
+  <div className="row wrap" style=${{marginTop:14}}>${sub?html`<b>${ok}/${qs.length} correct (${pct}%)</b><button className="btn ghost" onClick=${()=>{setA({});setSub(false)}}>Retake</button>`:html`<button className="btn" disabled=${Object.keys(a).length<qs.length} onClick=${()=>{setSub(true);onDone(pct)}}>Submit</button>`}</div></div>`}
+function Uni({u,onChange}){
+ const [ci,setCi]=useState(0),[mode,setMode]=useState('');
+ const rd=(u&&u.read)||{},sc=(u&&u.scores)||{},c=CO[ci];
+ const row=x=>{const r=Math.round(x.rd.filter((_,i)=>rd[x.id+i]).length/x.rd.length*100),q=sc[x.id+'q'],e=sc[x.id+'e'];return{r,q,e,fin:e==null?null:Math.round(r*.2+(q||0)*.3+e*.5)}};
+ const g=row(c),fins=CO.map(x=>row(x).fin).filter(x=>x!=null);
+ const gpa=fins.length?(fins.reduce((t,p)=>t+'FDCBA'.indexOf(grade(p)),0)/fins.length).toFixed(2):'—';
+ const save=(k,p)=>onChange({...u,read:rd,scores:{...sc,[c.id+k]:Math.max(p,sc[c.id+k]||0)}});
+ const open=g.r===100&&g.q!=null;
+ return html`<section className="card">
+  <h2>Sam’s University</h2><div className="sub">Puerto Rican history · GPA ${gpa}</div>
+  <div className="tabs">${CO.map((x,i)=>html`<button key=${x.id} className=${'tab'+(i===ci?' on':'')} onClick=${()=>{setCi(i);setMode('')}}>${x.code.slice(4)}</button>`)}</div>
+  <h2 style=${{fontSize:16,marginTop:8}}>${c.code}: ${c.title}</h2><div className="sub">${c.era}</div>
+  <div className="bar"><i style=${{width:g.r+'%'}}></i></div>
+  <b>Readings</b>
+  ${c.rd.map((r,i)=>html`<div key=${i} className="item" style=${{alignItems:'flex-start'}}>
+   <button className=${'chk'+(rd[c.id+i]?' on':'')} aria-label="Mark as read" onClick=${()=>onChange({...u,scores:sc,read:{...rd,[c.id+i]:!rd[c.id+i]}})}>${rd[c.id+i]?'✓':''}</button>
+   <div className="t"><b>${r[0]}</b><div style=${{fontSize:14,opacity:.85}}>${r[1]}</div></div></div>`)}
+  <div className="row wrap" style=${{marginTop:12}}>
+   <button className=${'btn'+(mode==='quiz'?'':' ghost')} onClick=${()=>setMode(mode==='quiz'?'':'quiz')}>Pop quiz${g.q==null?'':' · '+g.q+'%'}</button>
+   <button className=${'btn'+(mode==='exam'?'':' ghost')} disabled=${!open} onClick=${()=>setMode(mode==='exam'?'':'exam')}>Exam${g.e==null?'':' · '+g.e+'%'}</button></div>
+  ${!open&&html`<div className="sub" style=${{marginTop:6}}>Finish every reading and take the pop quiz to unlock the exam.</div>`}
+  ${mode==='quiz'&&html`<${Quiz} key=${c.id+'q'} qs=${c.qz} onDone=${p=>save('q',p)}/>`}
+  ${mode==='exam'&&open&&html`<${Quiz} key=${c.id+'e'} qs=${c.ex} onDone=${p=>save('e',p)}/>`}
+  <h2 style=${{fontSize:16,marginTop:18}}>Gradebook</h2>
+  ${CO.map(x=>{const y=row(x);return html`<div key=${x.id} className="item"><b style=${{minWidth:58}}>${x.code}</b><span className="t sub">Read ${y.r}% · Quiz ${y.q==null?'—':y.q+'%'} · Exam ${y.e==null?'—':y.e+'%'}</span><b>${y.fin==null?'—':grade(y.fin)+' '+y.fin+'%'}</b></div>`})}
+  <div className="sub" style=${{marginTop:8}}>Course grade: readings 20%, pop quiz 30%, exam 50%. Your best attempt counts, and final grades appear after the exam.</div></section>`}
+
+function Settings({state,onRestore,onWipe,onClose,onZebra,hasZ}){
+ const [zmsg,setZmsg]=useState('');
+ const pick=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{try{const sc=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);onZebra(c.toDataURL('image/jpeg',.82));setZmsg('Zebra print updated.')}catch(x){setZmsg('Couldn’t use that image. Try a different photo.')}};im.onerror=()=>setZmsg('That file isn’t an image I can read.');im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+ const [txt,setTxt]=useState(()=>JSON.stringify(state,null,2)),[msg,setMsg]=useState(''),ref=useRef(null);
+ const copy=async()=>{try{await navigator.clipboard.writeText(txt);setMsg('Copied to clipboard.')}catch(e){try{ref.current.select();document.execCommand('copy');setMsg('Copied to clipboard.')}catch(e2){setMsg('Select the text and copy it manually.')}}};
+ const restore=()=>{try{const o=JSON.parse(txt);if(!o||typeof o!=='object'||Array.isArray(o)||!o.events)throw 0;onRestore(norm(o));setMsg('Restored. Your dashboard is updated.')}catch(e){setMsg('That text isn’t valid dashboard JSON. Paste a full backup and try again.')}};
+ return html`<div className="scrim" onClick=${onClose}><div className="modal" role="dialog" aria-modal="true" aria-label="Backup and restore" onClick=${e=>e.stopPropagation()}>
+  <div className="top"><h2>Backup & restore</h2><button className="ic" aria-label="Close" onClick=${onClose}>✕</button></div>
+  <p className="sub">Copy this text to back up everything. To restore, paste a backup over it and choose Restore.</p>
+  <textarea ref=${ref} value=${txt} onChange=${e=>setTxt(e.target.value)} spellCheck="false"/>
+  <div className="row wrap" style=${{marginTop:10}}>
+   <button className="btn" onClick=${copy}>Copy JSON</button>
+   <button className="btn ghost" onClick=${restore}>Restore from text</button>
+   <button className="btn danger" onClick=${()=>{if(window.confirm('Remove all starter examples and any data? This empties every section.')){onWipe();setTxt(JSON.stringify(empty(),null,2));setMsg('Sample data cleared.')}}}>Clear sample data</button></div>
+  <p className="msg" role="status">${msg}</p>
+  <h2 style=${{fontSize:16,marginTop:16}}>Zebra print</h2>
+  <p className="sub">Upload a zebra fur photo or a seamless texture. It shows on the banners and, darkened, behind the page. It’s saved in this browser only and isn’t part of the JSON backup.</p>
+  <div className="row wrap"><label className="btn" style=${{cursor:'pointer'}}>Upload image<input type="file" accept="image/*" onChange=${pick} style=${{display:'none'}}/></label>
+   ${hasZ&&html`<button className="btn ghost" onClick=${()=>{onZebra('');setZmsg('Back to the default pattern.')}}>Reset to default</button>`}</div>
+  <p className="msg" role="status">${zmsg}</p></div></div>`}
+
+function App(){
+ const [s,setS]=useState(load),[open,setOpen]=useState(false);
+ const [zb,setZb]=useState(()=>{try{return localStorage.getItem('dcc-zebra')||''}catch(e){return ''}});
+ useEffect(()=>{const st=document.documentElement.style;
+  if(zb){const u='url("'+zb+'")';st.setProperty('--zb',u);st.setProperty('--zd','linear-gradient(rgba(17,14,12,.84),rgba(17,14,12,.84)),'+u);st.setProperty('--zbs','cover');st.setProperty('--zhs','cover');st.setProperty('--zs','280px auto')}
+  else['--zb','--zd','--zbs','--zhs','--zs'].forEach(p=>st.removeProperty(p));
+  try{zb?localStorage.setItem('dcc-zebra',zb):localStorage.removeItem('dcc-zebra')}catch(e){}},[zb]);
+ useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}},[s]);
+ const up=k=>v=>setS(p=>({...p,[k]:v}));
+ const all=[...s.daily.filter(i=>i.day===todayIdx),...s.nightly],done=all.filter(i=>i.done).length,pct=all.length?Math.round(done/all.length*100):0;
+ const h=new Date().getHours(),hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ return html`<main>
+  <header className="card">
+   <div className="top"><div><div className="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div>
+    <h1>${hi}, let’s make today a good one</h1></div>
+    <button className="gear" aria-label="Backup and restore settings" onClick=${()=>setOpen(true)}>⚙</button></div>
+   <label className="focus" style=${{display:'block'}}><span className="sub">Today’s main focus</span>
+    <input value=${s.focus} placeholder="What matters most today?" onChange=${e=>up('focus')(e.target.value)}/></label>
+   <div className="row" style=${{justifyContent:'space-between',marginTop:16}}><b>Daily progress</b><span className="sub">${done} of ${all.length} tasks · ${pct}%</span></div>
+   <div className="bar" role="progressbar" aria-valuenow=${pct} aria-valuemin="0" aria-valuemax="100"><i style=${{width:pct+'%'}}></i></div>
+  </header>
+  <${Schedule} month=${true} events=${s.cal} onChange=${up('cal')}/>
+  <${Schedule} events=${s.events} onChange=${up('events')}/>
+  <div className="two" style=${{marginBottom:14}}>
+   <${Todo} title="Daily to-do" sub="Daytime tasks" items=${s.daily} onChange=${up('daily')} pri=${true} days=${true}/>
+   <${Todo} title="Nightly reset" sub="Wind down and prep tomorrow" items=${s.nightly} onChange=${up('nightly')} reset=${()=>up('nightly')(s.nightly.map(i=>({...i,done:false})))}/>
+  </div>
+  <${Dinner} dinners=${s.dinners} goTo=${s.goTo} setDinners=${up('dinners')} setGoTo=${up('goTo')}/>
+  <${Uni} u=${s.uni} onChange=${up('uni')}/>
+  <section className="card"><h2>Brain dump</h2><div className="sub" style=${{marginBottom:8}}>Groceries, ideas, random thoughts. Saves as you type.</div>
+   <textarea rows="7" value=${s.notes} placeholder="Start typing…" onChange=${e=>up('notes')(e.target.value)}/></section>
+  ${open&&html`<${Settings} state=${s} onRestore=${setS} onWipe=${()=>setS(p=>({...empty(),uni:p.uni}))} onClose=${()=>setOpen(false)} onZebra=${setZb} hasZ=${!!zb}/>`}
+ </main>`}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script></body></html>
